@@ -1,0 +1,40 @@
+* { box-sizing: border-box }
+body { background:#f4f7fb; color:#122e4c; font:16px/1.55 Arial,sans-serif }
+.wrap { width:min(1100px,92%); margin:auto }
+header { background:white; border-bottom:1px solid #dde5ec; margin-bottom:32px }
+.bar, nav, a, .filters, label, .tag, .bottom, button { display:flex; align-items:center; gap:10px }
+.bar, .bottom { justify-content:space-between }
+.bar { padding:18px 0; flex-wrap:wrap }
+a { color:#1654ac; text-decoration:none; font-weight:bold; width:fit-content }
+a:hover { text-decoration:underline }
+.brand { font-size:26px; color:#12355e }
+nav { flex-wrap:wrap }
+nav a, button { padding:10px 15px; border-radius:9px }
+.active, button { background:#e4efff; color:#154c98 }
+.hero { padding:34px 4%; background:repeating-radial-gradient(circle at 99% 115%, transparent 0 17px,#ffffff12 18px 19px),linear-gradient(115deg,#102f5b,#1559ae); color:white; border-radius:20px }
+small { color:#a4ebe2; font-weight:bold; letter-spacing:2px }
+h1 { font-size:clamp(30px,4vw,44px); line-height:1.15; margin:18px 0 26px }
+h2 { font-size:21px; margin:26px 0 14px }
+h3 { margin:20px 0 0; line-height:1.25; font-size:20px }
+label, select, button { min-height:48px; border:0; border-radius:9px; padding:0 16px }
+label, select { background:white; color:#36516d }
+label, input { flex:1; min-width:0 }
+input, select, button { font:inherit; cursor:pointer }
+input { border:0; cursor:text }
+button { font-weight:bold; justify-content:center }
+button:hover { background:#c6ddfc }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+article { display:flex; flex-direction:column; background:white; border:1px solid #dae3ef; border-radius:16px; padding:24px }
+.tag { color:#006d67; font-weight:bold; font-size:14px }
+p,li,footer { color:#465e77 }
+li { margin-bottom:12px }
+.bottom { border-top:1px solid #e5ebf3; padding-top:16px; margin-top:auto; font-weight:bold }
+article button { margin-top:16px }
+footer.wrap { padding:36px 0; font-size:14px }
+@media(max-width:900px){ .grid { grid-template-columns:repeat(2,1fr) } }
+@media(max-width:680px){
+  .grid { grid-template-columns:1fr }
+  .filters { flex-direction:column; align-items:stretch }
+  nav { gap:2px }
+  nav a { padding:8px }
+}
