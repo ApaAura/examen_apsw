@@ -9,12 +9,12 @@
 
 ## Eroarea 2
 
-- Pași de reproducere și date folosite
-- Rezultat observat
-- Rezultat așteptat
-- Fișier, componentă și cauză
-- Modificare efectuată
-- Retestare și rezultat
+- **Pași de reproducere și date folosite:** Aleg categoria „Transport”, scriu „permis” și apăs „Resetează”.
+- **Rezultat observat:** Textul se șterge, dar categoria rămâne „Transport”: „Rezultate (2)”.
+- **Rezultat așteptat:** Ambele filtre se golesc și apar toate cele 6 servicii.
+- **Fișier, componentă și cauză:** `src/Catalog.jsx`, componenta `Catalog`: funcția `reset` reseta doar `query`, nu și `category`.
+- **Modificare efectuată:** Am adăugat `setCategory('')` în `reset`.
+- **Retestare și rezultat:** Repet pașii: „Toate categoriile”, câmp gol, „Rezultate (6)”.
 
 ## Eroarea 3
 
