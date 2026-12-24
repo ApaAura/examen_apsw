@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react'
 import { Search, RotateCcw } from 'lucide-react'
 import { services } from './services'
@@ -5,9 +6,10 @@ import ServiceCard from './ServiceCard'
 
 const categories = [...new Set(services.map(item => item.category))]
 
-export default function Catalog() {
+export default function Catalog({ favorites, onToggleFavorite }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
+
   const filtered = services.filter(item =>
     item.title.toLowerCase().includes(query.trim().toLowerCase()) &&
     (!category || category === item.category)
@@ -34,10 +36,19 @@ export default function Catalog() {
         <button onClick={reset}><RotateCcw size={16}/>Resetează</button>
       </div>
     </section>
+
     <h2>Rezultate ({filtered.length})</h2>
     {!filtered.length && <p>Niciun serviciu găsit. Încearcă alți termeni.</p>}
+
     <div className="grid">
-      {filtered.map(item => <ServiceCard key={item.id} service={item} />)}
+      {filtered.map(item => (
+        <ServiceCard
+          key={item.id}
+          service={item}
+          isFavorite={favorites.some(id => String(id) === String(item.id))}
+          onToggleFavorite={onToggleFavorite}
+        />
+      ))}
     </div>
   </>
 }
