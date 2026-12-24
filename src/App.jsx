@@ -1,8 +1,10 @@
-import React from 'react'
+
+import React, { useState, useEffect } from 'react'
 import { Link, NavLink, Routes, Route } from 'react-router-dom'
 import { Landmark } from 'lucide-react'
 import Catalog from './Catalog'
 import Details from './Details'
+import Favorites from './Favorites'
 
 function Guide() {
   return <>
@@ -17,20 +19,46 @@ function Guide() {
 }
 
 export default function App() {
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('favorites')) || []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('favorites', JSON.stringify(favorites))
+  }, [favorites])
+
+  function toggleFavorite(id) {
+    setFavorites(current =>
+      current.some(item => String(item) === String(id))
+        ? current.filter(item => String(item) !== String(id))
+        : [...current, id]
+    )
+  }
+
   return <>
     <header>
       <div className="wrap bar">
         <Link className="brand" to="/"><Landmark size={32}/>Civic</Link>
         <nav>
           <NavLink to="/" end>Servicii</NavLink>
-          <NavLink to="/ajutor">Ghid</NavLink>
+          <NavLink to="/ghid">Ghid</NavLink>
+          <NavLink to="/favorite">Favorite ({favorites.length})</NavLink>
         </nav>
       </div>
     </header>
     <main className="wrap">
       <Routes>
-        <Route path="/" element={<Catalog />} />
+        <Route path="/" element={
+          <Catalog favorites={favorites} onToggleFavorite={toggleFavorite} />
+        } />
         <Route path="/ghid" element={<Guide />} />
+        <Route path="/favorite" element={
+          <Favorites favorites={favorites} onToggleFavorite={toggleFavorite} />
+        } />
         <Route path="/servicii/:id" element={<Details />} />
         <Route path="*" element={<><h1>Pagină inexistentă</h1><Link to="/">Înapoi la servicii</Link></>} />
       </Routes>
